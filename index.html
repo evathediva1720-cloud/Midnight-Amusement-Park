@@ -1,0 +1,104 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Midnight Amusement Park</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="game">
+    <header class="topbar">
+        <h1>🎡 MIDNIGHT AMUSEMENT PARK</h1>
+        <div class="stats">
+            <span>⭐ Points: <b id="points">0</b></span>
+            <span>🎁 Prizes: <b id="prizes">0/2</b></span>
+            <span id="timer">🕰️ 01:00</span>
+        </div>
+    </header>
+
+    <main class="game-area">
+        <canvas id="gameCanvas" width="960" height="600"></canvas>
+
+        <aside class="side-panel">
+            <h2>MISSIONS</h2>
+            <p id="rideMission">⬜ Ride every attraction</p>
+            <p id="prizeMission">⬜ Win at least 2 prizes</p>
+            <p id="courseMission">⬜ Finish obstacle course</p>
+
+            <hr>
+
+            <h2>CONTROLS</h2>
+            <p>WASD / Arrows: Move</p>
+            <p>E: Interact</p>
+
+            <hr>
+
+            <h2>YOUR PRIZES</h2>
+            <div id="inventory">No prizes yet</div>
+
+            <hr>
+
+            <h2>STATUS</h2>
+            <p id="status">Explore the amusement park!</p>
+
+            <button id="shopButton">🎁 OPEN PRIZE SHOP</button>
+        </aside>
+    </main>
+
+    <div class="bottom-bar">
+        <span id="message">Welcome to the amusement park!</span>
+    </div>
+</div>
+
+<!-- Mini-game and ride window -->
+<div id="modal" class="modal hidden">
+    <div class="modal-content">
+        <button class="close-button" id="closeModal">✕</button>
+        <h2 id="modalTitle">Attraction</h2>
+        <p id="modalDescription"></p>
+        <div id="modalBody"></div>
+    </div>
+</div>
+
+<!-- Opening screen -->
+<div id="startScreen" class="screen">
+    <div class="start-content">
+        <h1>MIDNIGHT</h1>
+        <h2>AMUSEMENT PARK</h2>
+        <p>Some amusement parks never let their visitors leave...</p>
+        <button id="startButton">ENTER THE PARK</button>
+        <p class="small">A 2D HORROR ADVENTURE</p>
+    </div>
+</div>
+
+<!-- Game over -->
+<div id="gameOverScreen" class="screen hidden">
+    <div class="start-content">
+        <h1>YOU GOT CAUGHT</h1>
+        <p>The Rusted Clown found you.</p>
+        <button id="restartButton">TRY AGAIN</button>
+    </div>
+</div>
+
+<!-- Ending cutscene -->
+<div id="endingScreen" class="screen hidden">
+    <div class="ending-content">
+        <div id="endingScene">
+            <p class="scene-label">MIDNIGHT AMUSEMENT PARK</p>
+            <h1 id="endingTitle">THE INVESTIGATION</h1>
+            <p id="endingText">Police officers have arrived at the abandoned park...</p>
+        </div>
+
+        <div class="ending-controls">
+            <button id="nextSceneButton">CONTINUE</button>
+            <button id="endingRestartButton" class="hidden">PLAY AGAIN</button>
+        </div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
